@@ -4,6 +4,7 @@ const connectDB = require("./config/mongodb");
 const app = express();
 const cors = require("cors");
 const authMiddleware = require("./middleware/auth.middleware");
+const PORT = process.env.PORT || 5000;
 
 connectDB();
 
@@ -25,8 +26,6 @@ app.use(
   authMiddleware,
   require("./routes/application.route"),
 );
-
-const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, function () {
   console.log(`Server is running on port ${PORT}`);
